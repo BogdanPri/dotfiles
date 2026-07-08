@@ -1,0 +1,25 @@
+# Synctex
+
+set synctex true
+set synctex-editor-command "nvim +%{line} %{input}"
+# set synctex-editor-command "emacsclient -c -n +%{line} %{input}"
+
+# Basic Settings
+
+set highlight-transparency .1
+set zoom-center "true"
+set selection-clipboard clipboard
+set render-loading "false"
+set window-width 960
+set window-height 1080
+
+map K zoom in
+map J zoom out
+map W adjust_window width
+map <C-j> navigate next
+map <C-k> navigate previous
+map p print
+
+include themes/catppuccin-mocha
+
+set recolor "false"

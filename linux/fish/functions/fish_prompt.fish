@@ -1,0 +1,1 @@
+/home/bogdan/.local/share/omf/themes/amro/fish_prompt.fish

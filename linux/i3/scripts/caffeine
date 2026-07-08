@@ -1,0 +1,14 @@
+#!/bin/bash
+
+if xset q | grep -q "DPMS is Enabled";
+then
+  polybar-msg hook caffeine 2
+  xset -dpms
+  xset s off
+  notify-send "☕ Caffeine on!"
+else
+  polybar-msg hook caffeine 1
+  xset +dpms
+  xset s on
+  notify-send "💤 Caffeine off!"
+fi

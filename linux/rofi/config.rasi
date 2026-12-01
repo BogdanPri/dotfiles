@@ -7,7 +7,7 @@ configuration {
     scroll-method:                  0;
     disable-history:                false;
     sidebar-mode:                   false;
-    modi:                           "drun,window,calc,emoji,sym:~/.config/rofi/rofi-symbols/rofi-symbols.sh";
+    modi:                           "drun,window,calc,emoji";
     kb-row-up:                      "Control+k,Control+p";
     kb-row-down:                    "Control+j,Control+n";
     kb-row-left:                    "Control+h";

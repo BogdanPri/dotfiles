@@ -70,6 +70,9 @@ exec --no-startup-id ibus exit
 # exec --no-startup-id fcitx-autostart
 exec --no-startup-id fcitx5 -d
 
+# Exec AHK TeXInput
+exec --no-startup-id ~/.config/ahk/bin/TeXInput
+
 exec --no-startup-id emacs --daemon
 
 # Use pactl to adjust volume in PulseAudio.
@@ -93,6 +96,12 @@ tiling_drag modifier titlebar
 # start a terminal
 bindsym $mod+Return exec $terminal
 
+# Kitty scratchpad window rules
+for_window [class="^kitty-scratchpad$"] floating enable, resize set 55 ppt 55 ppt, move position center, move scratchpad, scratchpad show
+
+# Toggle kitty scratchpad
+bindsym $mod+Shift+slash exec --no-startup-id ~/.local/bin/floating_kitty.sh kitty_scratchpad
+
 # kill focused window
 bindsym $mod+q kill
 bindsym $mod+Shift+q exec rofi -show power-menu -modi power-menu:rofi-power-menu
@@ -105,7 +114,7 @@ bindsym $mod+f exec $files
 bindsym $mod+n exec $mail
 bindsym Print exec shutter --full --no_session --profile=default
 bindsym Control+Print exec xshutter
-bindsym $mod+Control+Delete exec --no-startup-id $terminal -e btop
+bindsym Mod1+Control+Delete exec --no-startup-id $terminal -e btop
 
 # start dmenu (a program launcher)
 # bindsym $mod+d exec --no-startup-id dmenu_run

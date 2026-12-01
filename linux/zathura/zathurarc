@@ -1,7 +1,8 @@
 # Synctex
 
 set synctex true
-set synctex-editor-command "nvim +%{line} %{input}"
+set synctex-editor-command "nvr --remote-silent +%{line} %{input}"
+# set synctex-editor-command "nvim +%{line} %{input}"
 # set synctex-editor-command "emacsclient -c -n +%{line} %{input}"
 
 # Basic Settings

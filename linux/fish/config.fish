@@ -7,6 +7,7 @@ set -gx PROFILE $HOME/.config/fish/config.fish
 set -gx EDITOR nvim
 set -gx VCPKG_ROOT $HOME/Programs/vcpkg
 set -gx RUST_BACKTRACE full
+set -gx CONDA_FZF_BACKEND "mamba"
 
 # Windows-related variables
 set WIN_ROOT /media/bogdan/Windows
@@ -24,6 +25,7 @@ set -gx NVIM_APPNAME lazyvim
 fish_add_path $HOME/.local/bin
 fish_add_path $VCPKG_ROOT
 fish_add_path $HOME/.cargo/bin
+fish_add_path /opt/thinlinc/bin
 
 ####################################################################################
 # - CODING ENVS -

@@ -1,0 +1,12 @@
+set editing-mode vi
+set show-mode-in-prompt on
+set keyseq-timeout 200
+
+"\C-l": clear-display
+
+$if mode=vi
+    set keymap vi-insert
+    set vi-cmd-mode-string "\1\e[2 q\2(N) "
+    set vi-ins-mode-string "\1\e[6 q\2(I) "
+    "jk": vi-movement-mode
+$endif

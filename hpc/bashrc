@@ -1,0 +1,53 @@
+# ==============================================================================
+# BASH CONFIG FILE
+# ==============================================================================
+
+# Cluster-wide Bash configuration
+if [ -f /etc/bashrc ]; then
+    . /etc/bashrc
+fi
+
+# ------------------------------------------------------------------------------
+# ENVIRONMENT
+# ------------------------------------------------------------------------------
+
+export EDITOR=vim
+export VISUAL="$EDITOR"
+
+# ------------------------------------------------------------------------------
+# INTERACTIVE SHELLS ONLY BELOW THIS POINT
+# ------------------------------------------------------------------------------
+
+[[ $- != *i* ]] && return
+
+# History
+HISTCONTROL=ignoreboth
+HISTSIZE=10000
+HISTFILESIZE=20000
+shopt -s histappend
+shopt -s checkwinsize
+
+# Aliases
+alias ls='ls -lh --color=auto'
+alias la='ls -alh --color=auto'
+alias l='ls -CF --color=auto'
+
+alias gst='git status'
+alias ga='git add'
+alias gcm='git commit'
+alias gca='git commit --amend'
+alias gpl='git pull'
+alias gps='git push'
+alias gco='git checkout'
+alias gsw='git switch'
+alias gb='git branch'
+alias gd='git diff'
+alias glg='git log --oneline --graph --decorate'
+alias nvim='vim'
+
+# Vi-style command-line editing
+set -o vi
+
+# ==============================================================================
+# END
+# ==============================================================================

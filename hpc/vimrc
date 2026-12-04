@@ -1,0 +1,123 @@
+" ----------------------------
+" Line numbers
+" ----------------------------
+
+set number
+set relativenumber
+
+" ----------------------------
+" Indentation
+" ----------------------------
+
+set tabstop=4
+set shiftwidth=4
+set softtabstop=4
+set expandtab
+set autoindent
+set smartindent
+
+" ----------------------------
+" Search
+" ----------------------------
+
+set ignorecase
+set smartcase
+set incsearch
+set hlsearch
+
+" ----------------------------
+" UI
+" ----------------------------
+
+set showcmd
+set wildmenu
+set scrolloff=5
+
+" ----------------------------
+" Editing
+" ----------------------------
+
+set backspace=indent,eol,start
+set hidden
+
+" ----------------------------
+" Don't wrap long lines
+" ----------------------------
+
+set nowrap
+
+" ----------------------------
+ Use the system clipboard when available
+" ----------------------------
+
+set clipboard=unnamedplus
+
+" ----------------------------
+" Persistent undo
+" ----------------------------
+
+if has('persistent_undo')
+   "set undofile
+endif
+
+" ----------------------------
+" Enable syntax highlighting
+" ----------------------------
+
+syntax enable
+
+" ----------------------------
+" Enable filetype-specific indentation/plugins
+" ----------------------------
+
+filetype plugin indent on
+
+" ----------------------------
+" Set leader key to <space>
+" ----------------------------
+
+let mapleader = " "
+
+" ----------------------------
+" jk for Esc
+" ----------------------------
+
+inoremap jk <Esc>
+
+" ----------------------------
+" Easier window navigation
+" ----------------------------
+
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+
+" ----------------------------
+" Insert new lines below or above the cursor in normal mode:
+" ----------------------------
+
+nnoremap ]<Space> o<Esc>
+nnoremap [<Space> O<Esc>
+nnoremap <Space>c cc<Esc>
+
+" ----------------------------
+" Keep selected text selected when indenting
+" ----------------------------
+
+vnoremap < <gv
+vnoremap > >gv
+
+" ----------------------------
+" Setting the cursor type 
+" ----------------------------
+
+if &term =~ 'xterm\|screen\|tmux'
+    let &t_EI = "\e[2 q"
+    let &t_SR = "\e[4 q"
+    let &t_SI = "\e[6 q"
+endif
+
+" ----------------------------
+" END
+" ----------------------------

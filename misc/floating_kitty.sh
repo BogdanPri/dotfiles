@@ -19,7 +19,7 @@ kitty_scratchpad() {
 
     # Terminal does not exist: launch it
     if [[ -z "$window" ]]; then
-        kitty --class "$window_class" &
+        kitty --class "$window_class" --override background_opacity=1.0 &
         return
     fi
 

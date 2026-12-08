@@ -79,11 +79,14 @@ alias doom="~/.config/emacs/bin/doom"
 
 # Declare aliases only for interactive sells
 if status is-interactive
-    alias ls="lsd -l"
-    alias la="lsd -la"
+    # alias ls="lsd -l"
+    # alias la="lsd -la"
+    # alias tree="lsd --tree"
+    alias ls="eza -lh --icons --git --color=always"
+    alias la="eza -lha --icons --git --color=always"
+    alias tree="eza --tree --level=2 --icons --git --color=always"
     alias CopyCl="fish_clipboard_copy"
     alias PasteCl="fish_clipboard_paste"
-    alias tree="lsd --tree"
 end
 
 alias lazyvim="NVIM_APPNAME=lazyvim nvim"

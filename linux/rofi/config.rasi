@@ -1,165 +1,114 @@
 configuration {
-    font:                           "JetBrainsMono NF Medium 12";
-    show-icons:                     true;
-    icon-theme:                     "Arc-X-D";
-    display-drun:                   "Apps";
-    drun-display-format:            "{name}";
-    scroll-method:                  0;
-    disable-history:                false;
-    sidebar-mode:                   false;
-    modi:                           "drun,window,calc,emoji";
-    kb-row-up:                      "Control+k,Control+p";
-    kb-row-down:                    "Control+j,Control+n";
-    kb-row-left:                    "Control+h";
-    kb-row-right:                   "Control+l";
-    kb-accept-entry:                "Control+m,Return,KP_Enter";
-    kb-remove-to-eol:               "Control+Shift+e";
-    kb-mode-complete:               "";
-    kb-mode-next:                   "Shift+Right,Control+Tab,Alt+l";
-    kb-mode-previous:               "Shift+Left,Control+Shift+Tab,Alt+h";
-    kb-remove-char-back:            "BackSpace";
+    modes:               "drun,window,calc,emoji";
+    terminal:            "kitty";
+    show-icons:          true;
+    display-drun:        "Apps";
+    drun-display-format: "{name}";
+    kb-row-up:           "Control+k,Control+p";
+    kb-row-down:         "Control+j,Control+n";
+    kb-row-left:         "Control+h";
+    kb-row-right:        "Control+l";
+    kb-accept-entry:     "Control+m,Return,KP_Enter";
+    kb-remove-to-eol:    "Control+Shift+e";
+    kb-mode-complete:    "";
+    kb-mode-next:        "Shift+Right,Control+Tab,Alt+l";
+    kb-mode-previous:    "Shift+Left,Control+Shift+Tab,Alt+h";
+    kb-remove-char-back: "BackSpace";
 }
 
-@import "~/.config/rofi/arc_dark_transparent_colors.rasi"
+@theme "/dev/null"
+
+/* Catppuccin Mocha, matching Sway and Waybar. */
+* {
+    base: #1e1e2e;
+    crust: #11111b;
+    surface0: #313244;
+    text: #cdd6f4;
+    subtext: #a6adc8;
+    mauve: #cba6f7;
+    red: #f38ba8;
+
+    font: "JetBrainsMono Nerd Font SemiBold 12";
+    background-color: transparent;
+    text-color: @text;
+}
 
 window {
-    background-color:               @background;
-    border:                         0;
-    padding:                        30;
-}
-
-listview {
-    lines:                          10;
-    columns:                        3;
-    fixed-height:                   0;
-    border:                         8px 0px 0px ;
-    border-color:                   @separatorcolor;
-    spacing:                        8px ;
-    scrollbar:                      false;
-    padding:                        2px 0px 0px ;
+    location: center;
+    width: 38em;
+    background-color: @base;
+    border: 3px;
+    border-color: @mauve;
+    border-radius: 6px;
+    padding: 8px;
 }
 
 mainbox {
-    border:                         0;
-    padding:                        0;
-}
-
-message {
-    border:                         2px 0px 0px ;
-    border-color:                   @separatorcolor;
-    padding:                        1px ;
-}
-
-textbox {
-    text-color:                     @foreground;
-}
-
-element {
-    border:                         0;
-    padding:                        1px ;
-}
-
-element-text {
-    background-color:               inherit;
-    text-color:                     inherit;
-}
-
-element.normal.normal {
-    background-color: @normal-background;
-    text-color:       @normal-foreground;
-}
-
-element.normal.urgent {
-    background-color: @urgent-background;
-    text-color:       @urgent-foreground;
-}
-
-element.normal.active {
-    background-color: @active-background;
-    text-color:       @active-foreground;
-}
-
-element.selected.normal {
-    background-color: @selected-normal-background;
-    text-color:       @selected-normal-foreground;
-}
-
-element.selected.urgent {
-    background-color: @selected-urgent-background;
-    text-color:       @selected-urgent-foreground;
-}
-
-element.selected.active {
-    background-color: @selected-active-background;
-    text-color:       @selected-active-foreground;
-}
-
-element.alternate.normal {
-    background-color: @alternate-normal-background;
-    text-color:       @alternate-normal-foreground;
-}
-
-element.alternate.urgent {
-    background-color: @alternate-urgent-background;
-    text-color:       @alternate-urgent-foreground;
-}
-
-element.alternate.active {
-    background-color: @alternate-active-background;
-    text-color:       @alternate-active-foreground;
-}
-
-scrollbar {
-    width:        4px ;
-    border:       0;
-    handle-color: @normal-foreground;
-    handle-width: 8px ;
-    padding:      0;
-}
-
-mode-switcher {
-    border:       2px 0px 0px ;
-    border-color: @separatorcolor;
-}
-
-button {
-    spacing:    0;
-    text-color: @normal-foreground;
-}
-
-button.selected {
-    background-color: @selected-normal-background;
-    text-color:       @selected-normal-foreground;
+    children: [ inputbar, message, listview ];
+    spacing: 8px;
 }
 
 inputbar {
-    spacing:    0;
-    text-color: @normal-foreground;
-    padding:    1px ;
-}
-
-case-indicator {
-    spacing:    0;
-    text-color: @normal-foreground;
-}
-
-entry {
-    spacing:    0;
-    text-color: @normal-foreground;
+    children: [ prompt, entry ];
+    background-color: @surface0;
+    border-radius: 6px;
+    padding: 8px;
+    spacing: 8px;
 }
 
 prompt {
-    spacing:    0;
-    text-color: @normal-foreground;
+    text-color: @mauve;
 }
 
-inputbar {
-    children:   [ prompt,textbox-prompt-colon,entry,case-indicator ];
+entry {
+    placeholder: "Search…";
+    placeholder-color: @subtext;
 }
 
-textbox-prompt-colon {
-    expand:     false;
-    str:        ":";
-    margin:     0px 0.3em 0em 0em ;
-    text-color: @normal-foreground;
+message {
+    background-color: @surface0;
+    border-radius: 6px;
+    padding: 8px;
+}
+
+listview {
+    columns: 1;
+    lines: 8;
+    fixed-height: false;
+    scrollbar: false;
+    spacing: 2px;
+}
+
+element {
+    children: [ element-icon, element-text ];
+    border-radius: 7px;
+    padding: 5px 8px;
+    spacing: 8px;
+}
+
+element normal active, element alternate active {
+    text-color: @mauve;
+}
+
+element normal urgent, element alternate urgent {
+    text-color: @red;
+}
+
+element selected normal, element selected active, element selected urgent {
+    background-color: @mauve;
+    text-color: @crust;
+}
+
+element selected urgent {
+    background-color: @red;
+}
+
+element-icon {
+    size: 18px;
+    vertical-align: 0.5;
+}
+
+element-text {
+    text-color: inherit;
+    vertical-align: 0.5;
 }

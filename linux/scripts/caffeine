@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+# Toggle automatic screen locking under Sway
+
+PATTERN="^swayidle -w timeout "
+
+if pgrep -f "$PATTERN" > /dev/null; then
+    pkill -f "$PATTERN"
+    notify-send "☕ Caffeine on!"
+else
+    swayidle -w timeout 300 'blur-lock' \
+        > /dev/null 2>&1 &
+    disown
+    notify-send "💤 Caffeine off!"
+fi

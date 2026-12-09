@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+# Screen locker using a blurred screenshot
+
+set -e
+
+PICTURE=$(mktemp --suffix=.png)
+BLUR="0x8"
+
+trap 'rm -f "$PICTURE"' EXIT
+
+grim "$PICTURE"
+magick "$PICTURE" -filter Gaussian -blur "$BLUR" "$PICTURE"
+
+swaylock -f -i "$PICTURE" -s fill

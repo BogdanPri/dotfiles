@@ -1,0 +1,243 @@
+#========================#
+# SWAY CONFIG            #
+#------------------------#
+# Author: Bogdan Pricope #
+# Date: 07/12/2026       #
+#========================#
+
+# Default keys & apps ###################################################
+
+set $super    Mod4
+set $alt      Mod1
+
+set $terminal kitty
+set $browser  firefox
+set $mail     thunderbird
+set $files    thunar
+
+# Colours (Catppuccin Mocha) ############################################
+
+set $rosewater #f5e0dc
+set $flamingo  #f2cdcd
+set $pink      #f5c2e7
+set $mauve     #cba6f7
+set $red       #f38ba8
+set $maroon    #eba0ac
+set $peach     #fab387
+set $yellow    #f9e2af
+set $green     #a6e3a1
+set $teal      #94e2d5
+set $sky       #89dceb
+set $sapphire  #74c7ec
+set $blue      #89b4fa
+set $lavender  #b4befe
+
+set $text      #cdd6f4
+set $subtext1  #bac2de
+set $subtext0  #a6adc8
+set $overlay2  #9399b2
+set $overlay1  #7f849c
+set $overlay0  #6c7086
+set $surface2  #585b70
+set $surface1  #45475a
+set $surface0  #313244
+
+set $base      #1e1e2e
+set $mantle    #181825
+set $crust     #11111b
+
+# Dysplay & GUI #########################################################
+
+font pango:JetBrainsMono Nerd Font 11
+
+output * bg "~/Pictures/wallpapers/CozyPixels/Catppuccin/Space \& Cosmic/astronaut.png" fill
+exec gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+include /etc/sway/config.d/*
+
+# Lock & Sleep functionality ############################################
+
+bindsym $super+Escape exec --no-startup-id blur-lock
+
+exec swayidle -w timeout 300 'blur-lock'
+exec swayidle -w before-sleep 'blur-lock'
+
+# Network Manager #######################################################
+
+exec --no-startup-id nm-applet
+
+# Input methods #########################################################
+
+input type:keyboard {
+    xkb_layout gb
+    xkb_model pc105
+}
+
+exec --no-startup-id fcitx5 -d
+
+# Keybindings ###########################################################
+
+bindsym XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+
+bindsym XF86AudioPrev exec --no-startup-id playerctl previous
+bindsym XF86AudioPlay exec --no-startup-id playerctl play-pause
+bindsym XF86AudioNext exec --no-startup-id playerctl next
+
+# Brightness controls
+bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set 5%+
+bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl --min-value=1 set 5%-
+
+# use Mouse+$super to drag floating windows to their wanted position
+floating_modifier $super
+
+# move tiling windows via drag & drop by left-clicking into the title bar,
+# or left-clicking anywhere into the window while holding the floating modifier.
+# tiling_drag modifier titlebar
+
+# Minimising (scratchpad) windows
+bindsym $super+m move scratchpad
+bindsym $super+Shift+m scratchpad show
+
+# Terminal
+bindsym $super+Return exec $terminal
+
+# Kitty scratchpad window rules
+for_window [app_id="^kitty-scratchpad$"] floating enable, resize set 55 ppt 55 ppt, move position center, move scratchpad, scratchpad show
+
+# Toggle kitty scratchpad
+bindsym $super+Shift+slash exec --no-startup-id ~/.local/bin/floating_kitty kitty_scratchpad
+# bindsym XF84Calculator exec --no-startup-id kitty --class calculator qalc
+for_window [app_id="^calculator$"] floating enable, resize set 800 450, move position center
+
+# kill focused window
+bindsym $super+q kill
+bindsym $super+Shift+q exec rofi -show power-menu -modi power-menu:~/.local/bin/rofi-power-menu
+
+# Apps
+bindsym $super+w exec $browser
+bindsym $super+f exec $files
+bindsym $super+n exec $mail
+bindsym Print exec shutter --full --no_session --profile=default
+bindsym Control+Print exec xshutter
+bindsym $alt+Control+Delete exec --no-startup-id $terminal -e btop
+
+# Rofi
+bindsym $super+slash exec rofi -show drun
+bindsym XF86Search exec rofi -show drun
+
+# change focus
+bindsym $super+h focus left
+bindsym $super+j focus down
+bindsym $super+k focus up
+bindsym $super+l focus right
+
+# move focused window
+bindsym $super+Shift+h move left
+bindsym $super+Shift+j move down
+bindsym $super+Shift+k move up
+bindsym $super+Shift+l move right
+
+# split in vertical orientation
+bindsym $super+Tab split toggle
+
+# enter fullscreen mode for the focused container
+bindsym $super+Shift+f fullscreen toggle
+
+# toggle tiling / floating
+bindsym $super+Shift+space floating toggle
+bindsym $super+Control+space exec --no-startup-id ~/.local/bin/toggle_floating.sh
+
+# change focus between tiling / floating windows
+bindsym $super+space focus mode_toggle
+
+bindsym $super+1 workspace 1
+bindsym $super+2 workspace 2
+bindsym $super+3 workspace 3
+bindsym $super+4 workspace 4
+bindsym $super+5 workspace 5
+bindsym $super+6 workspace 6
+bindsym $super+7 workspace 7
+bindsym $super+8 workspace 8
+bindsym $super+9 workspace 9
+bindsym $super+0 workspace 10
+
+bindsym $super+Shift+1 move container to workspace 1
+bindsym $super+Shift+2 move container to workspace 2
+bindsym $super+Shift+3 move container to workspace 3
+bindsym $super+Shift+4 move container to workspace 4
+bindsym $super+Shift+5 move container to workspace 5
+bindsym $super+Shift+6 move container to workspace 6
+bindsym $super+Shift+7 move container to workspace 7
+bindsym $super+Shift+8 move container to workspace 8
+bindsym $super+Shift+9 move container to workspace 9
+bindsym $super+Shift+0 move container to workspace 10
+
+# reload the configuration file
+bindsym $super+Shift+c reload
+# restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
+bindsym $super+Shift+r restart
+# exit i3 (logs you out of your X session)
+# bindsym $super+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
+
+# resize window (you can also use the mouse for that)
+mode "resize" {
+        # These bindings trigger as soon as you enter the resize mode
+
+        # Pressing left will shrink the window’s width.
+        # Pressing right will grow the window’s width.
+        # Pressing up will shrink the window’s height.
+        # Pressing down will grow the window’s height.
+        bindsym h resize shrink width 10 px or 10 ppt
+        bindsym k resize grow height 10 px or 10 ppt
+        bindsym j resize shrink height 10 px or 10 ppt
+        bindsym l resize grow width 10 px or 10 ppt
+
+        # same bindings, but for the arrow keys
+        bindsym Left resize shrink width 10 px or 10 ppt
+        bindsym Down resize grow height 10 px or 10 ppt
+        bindsym Up resize shrink height 10 px or 10 ppt
+        bindsym Right resize grow width 10 px or 10 ppt
+
+        # back to normal: Enter or Escape or $super+r
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+        bindsym $super+r mode "default"
+
+        # change container layout (stacked, tabbed, toggle split)
+        bindsym $super+s layout stacking
+        bindsym $super+w layout tabbed
+        bindsym $super+e layout toggle split
+}
+
+bindsym $super+r mode "resize"
+
+# Bar
+
+bar {
+   swaybar_command waybar
+}
+
+# Accent colour
+set $accent $mauve
+
+# Window colours
+# class                 border    background text      indicator child_border
+client.focused          $accent   $base      $text     $rosewater $accent
+client.focused_inactive $surface1 $base      $subtext1 $surface1  $surface1
+client.unfocused        $surface0 $base      $subtext0 $surface0  $surface0
+client.urgent           $red      $base      $red      $red       $red
+client.placeholder      $surface0 $base      $text     $surface0  $surface0
+client.background       $base
+
+# blur
+blur enable
+blur_passes 2
+blur_radius 3
+
+# Window borders and gaps
+default_border pixel 4
+default_floating_border pixel 5
+gaps inner 8
+corner_radius 4

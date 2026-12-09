@@ -1,0 +1,128 @@
+@import "catppuccin-mocha.css";
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    min-height: 0;
+}
+
+window#waybar {
+    background: @base;
+    color: @text;
+    border: 2.75px solid @mauve;
+    border-radius: 6px;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: transparent;
+    border-radius: 10px;
+    padding: 5px 8px;
+}
+
+/* Workspaces */
+
+#workspaces {
+    margin: 4px;
+}
+
+#workspaces button {
+    color: @subtext0;
+    background: transparent;
+    border-radius: 7px;
+    padding: 0 8px;
+    margin: 2px;
+}
+
+#workspaces button.focused {
+    background: @mauve;
+    color: @crust;
+    font-weight: bold;
+}
+
+#workspaces button.visible {
+    color: @mauve;
+}
+
+#workspaces button.focused.visible {
+    color: @crust;
+}
+
+#workspaces button.urgent {
+    background: @red;
+    color: @crust;
+}
+
+#workspaces button:hover {
+    background: @surface0;
+    color: @text;
+}
+
+/* Modules */
+
+#clock,
+#cpu,
+#memory,
+#temperature,
+#pulseaudio,
+#network,
+#battery,
+#tray,
+#window,
+#mode {
+    padding: 0 8px;
+    margin: 2px;
+    border-radius: 7px;
+}
+
+#window           { color: @lavender; }
+#clock            { color: @mauve; }
+#cpu              { color: @blue; }
+#memory           { color: @green; }
+#temperature      { color: @peach; }
+#pulseaudio       { color: @yellow; }
+#network          { color: @teal; }
+#battery          { color: @green; }
+#tray             { color: @text; }
+#idle_inhibitor   { color: @red; }
+
+#custom-separator {
+  color: @surface2;
+  padding: 0 2px;
+}
+
+#mode {
+    background: @peach;
+    color: @crust;
+}
+
+#pulseaudio.muted,
+#network.disconnected {
+    color: @overlay0;
+}
+
+#battery.warning {
+    color: @yellow;
+}
+
+#battery.critical,
+#temperature.critical {
+    color: @red;
+}
+
+#battery.charging {
+    color: @teal;
+}
+
+tooltip {
+    background: @base;
+    border: 1px solid @surface1;
+    border-radius: 8px;
+}
+
+tooltip label {
+    color: @text;
+}
